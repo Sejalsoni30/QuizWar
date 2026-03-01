@@ -3,14 +3,13 @@
 import { useAuth } from "@/lib/contexts/AuthContext";
 import { motion } from "framer-motion";
 import {
-    BrainCircuit, Clock, Trophy, Target, Play, LayoutGrid,
-    Swords, Flame, Award, TrendingUp, AlertTriangle, UserCheck, Zap, ChevronRight
+    Clock, Trophy, Target, Play, LayoutGrid,
+    Swords, Flame, Award, TrendingUp, UserCheck, Zap, ChevronRight, BrainCircuit
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
-    AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer,
-    Radar, RadarChart, PolarGrid, PolarAngleAxis
+    AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer
 } from 'recharts';
 import { rtdb } from "@/lib/firebase/config";
 import { ref, get } from "firebase/database";
@@ -21,13 +20,7 @@ const performanceData = [
     { name: 'Thu', score: 85 }, { name: 'Fri', score: 82 }, { name: 'Sat', score: 94 }, { name: 'Sun', score: 91 },
 ];
 
-const topicRadarData = [
-    { subject: 'React Hooks', A: 90, fullMark: 100 },
-    { subject: 'Next.js Routing', A: 50, fullMark: 100 },
-    { subject: 'Tailwind CSS', A: 95, fullMark: 100 },
-    { subject: 'State Management', A: 85, fullMark: 100 },
-    { subject: 'API Integration', A: 65, fullMark: 100 },
-];
+
 
 const recentActivity = [
     { id: 1, title: 'React Fundamentals', score: 90, time: '12m', improvement: '+5%' },
@@ -225,41 +218,7 @@ export default function DashboardPage() {
                         </div>
                     </div>
 
-                    {/* AI Weak Areas & Topic Radar */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        {/* Topic Radar */}
-                        <div className="p-8 rounded-[2rem] bg-secondary/20 border border-white/5 backdrop-blur-xl shadow-2xl flex flex-col items-center relative overflow-hidden">
-                            <h3 className="text-xs font-black uppercase tracking-widest text-primary w-full text-center mb-4">Subject Mastery</h3>
-                            <div className="h-[220px] w-full">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <RadarChart cx="50%" cy="50%" outerRadius="70%" data={topicRadarData}>
-                                        <PolarGrid stroke="#ffffff15" />
-                                        <PolarAngleAxis dataKey="subject" tick={{ fill: '#ffffff60', fontSize: 11, fontWeight: 'bold' }} />
-                                        <Radar name="Student" dataKey="A" stroke="#7c3aed" strokeWidth={2} fill="#7c3aed" fillOpacity={0.4} />
-                                    </RadarChart>
-                                </ResponsiveContainer>
-                            </div>
-                        </div>
 
-                        {/* AI Insights (Crucial Feature) */}
-                        <div className="p-8 rounded-[2rem] bg-gradient-to-br from-red-950/40 to-black border border-red-500/20 shadow-[0_0_30px_rgba(220,38,38,0.1)] relative overflow-hidden flex flex-col justify-center group">
-                            <AlertTriangle className="absolute -right-6 -bottom-6 w-40 h-40 text-red-500 opacity-5 group-hover:scale-110 transition-transform duration-700" />
-                            <h3 className="text-xl font-black text-red-500 flex items-center gap-3 mb-6 tracking-tight">
-                                <BrainCircuit className="w-6 h-6 animate-pulse" /> AI Coach Warning
-                            </h3>
-                            <div className="space-y-4">
-                                <p className="text-sm font-medium leading-relaxed text-red-100/80">
-                                    👉 You are historically weak in <span className="font-bold text-white bg-red-500/20 border border-red-500/30 px-2 py-0.5 rounded shadow-[0_0_10px_rgba(239,68,68,0.2)]">Next.js Routing</span>.
-                                </p>
-                                <p className="text-sm font-medium leading-relaxed text-red-100/80">
-                                    👉 Accuracy dropped by 20% on <span className="font-bold text-white bg-red-500/20 border border-red-500/30 px-2 py-0.5 rounded shadow-[0_0_10px_rgba(239,68,68,0.2)]">API Integration</span> this week.
-                                </p>
-                            </div>
-                            <button className="mt-8 w-full py-3 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white font-black text-sm uppercase tracking-wider rounded-xl transition-all border border-red-500/30 hover:border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.2)]">
-                                Generate Custom Practice
-                            </button>
-                        </div>
-                    </div>
                 </div>
 
                 {/* RIGHT COLUMN: Social & Discovery (3 cols) */}
